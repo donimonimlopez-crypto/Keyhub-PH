@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steam Wallet Codes</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --border: #334155;
+      --success: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .brand h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--card-hover);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #06131f;
+      border-color: var(--accent);
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-card:hover {
+      background: var(--card-hover);
+      transform: translateY(-2px);
+    }
+
+    .item-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+    }
+
+    .item-name {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .item-price {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-top: 12px;
+    }
+
+    .panel h2 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+
+    .notice {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .pay-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .pay-box h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    .pay-box p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .pay-box strong {
+      color: var(--text);
+    }
+
+    .qr-img {
+      max-width: 210px;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin-top: 8px;
+      display: block;
+      border: 1px solid var(--border);
+    }
+
+    .steps-list {
+      margin-left: 20px;
+      margin-top: 8px;
+    }
+
+    .steps-list li {
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+
+    .steps-list strong {
+      color: var(--text);
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Steam Wallet Codes</h1>
+        <p>Digital codes &amp; game keys — code will be sent within a day or 2 after payment confirmation.</p>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-wallet" onclick="switchTab('wallet')">Steam Wallet</button>
+        <button class="tab-btn" id="tab-games" onclick="switchTab('games')">Games</button>
+      </div>
+    </header>
+
+    <!-- STEAM WALLET SECTION -->
+    <section id="section-wallet">
+      <div class="section-title">1. Select a Steam Wallet Code</div>
+      <div class="grid" id="wallet-grid"></div>
+    </section>
+
+    <!-- GAMES SECTION -->
+    <section id="section-games" class="hidden">
+      <div class="section-title">1. Select a Game</div>
+      <div class="grid" id="games-grid"></div>
+    </section>
+
+    <!-- CHECKOUT & PAYMENT INSTRUCTIONS -->
+    <section class="panel" id="checkout-panel">
+      <h2>2. Payment &amp; Delivery Details</h2>
+      <div class="notice" id="selected-summary">
+        Selected: <strong>Steam Wallet PHP 50</strong> — <strong>₱75</strong>
+      </div>
+
+      <p style="color: var(--muted); font-size: 0.95rem;">
+        Please note: <strong>The code will be sent within a day or 2</strong> after your payment is verified. When sending payment, use <strong>Steam Wallet Codes</strong> as the recipient name.
+      </p>
+
+      <div class="payment-grid">
+        <div class="pay-box">
+          <h3>GCash (Bank Transfer / InstaPay to Maya)</h3>
+          <p>Recipient Name: <strong>Steam Wallet Codes</strong></p>
+          <p>Maya Mobile Number: <strong>09569877349</strong></p>
+          <p>Send the exact total amount for your selected item and keep your receipt/reference number.</p>
+        </div>
+
+        <div class="pay-box">
+          <h3>Maya</h3>
+          <p>Recipient Name: <strong>Steam Wallet Codes</strong></p>
+          <p>Mobile Number: <strong>09569877349</strong></p>
+          <p>Or scan the Maya QR code below:</p>
+          <img src="QR CODE MAYA.jpg" alt="Maya QR Code" class="qr-img" />
+        </div>
+      </div>
+
+      <h3 style="font-size: 1rem; margin-top: 16px;">3. How to Receive Your Code</h3>
+      <ol class="steps-list">
+        <li>Send your payment to <strong>Steam Wallet Codes</strong> via GCash or Maya (<strong>09569877349</strong>).</li>
+        <li>Take a clear screenshot of your payment confirmation/receipt.</li>
+        <li>Email your receipt along with the item you selected to <strong>donimonimlopez@gmail.com</strong>.</li>
+        <li><strong>Within a day or 2</strong> of verification, your code will be sent to your email.</li>
+      </ol>
+    </section>
+  </div>
+
+  <script>
+    const walletItems = [
+      { name: "Steam Wallet PHP 50", price: "₱75" },
+      { name: "Steam Wallet PHP 100", price: "₱150" },
+      { name: "Steam Wallet PHP 250", price: "₱350" },
+      { name: "Steam Wallet PHP 500", price: "₱650" },
+      { name: "Steam Wallet PHP 1000", price: "₱1,250" },
+      { name: "Steam Wallet PHP 2200", price: "₱2,816" }
+    ];
+
+    const gameItems = [
+      { name: "Minecraft", price: "₱2,060.99" }
+    ];
+
+    let selectedItem = walletItems[0];
+
+    function renderGrid(containerId, items, category) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      items.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "item-card" + (category === "wallet" && index === 0 ? " selected" : "");
+        card.innerHTML = `
+          <div class="item-name">${item.name}</div>
+          <div class="item-price">${item.price}</div>
+        `;
+        card.onclick = () => {
+          document.querySelectorAll(".item-card").forEach(el => el.classList.remove("selected"));
+          card.classList.add("selected");
+          selectedItem = item;
+          updateSummary();
+        };
+        container.appendChild(card);
+      });
+    }
+
+    function updateSummary() {
+      document.getElementById("selected-summary").innerHTML =
+        `Selected: <strong>${selectedItem.name}</strong> — <strong>${selectedItem.price}</strong> · Code will be sent <strong>within a day or 2</strong>.`;
+    }
+
+    function switchTab(tab) {
+      const isWallet = tab === "wallet";
+      document.getElementById("tab-wallet").classList.toggle("active", isWallet);
+      document.getElementById("tab-games").classList.toggle("active", !isWallet);
+      document.getElementById("section-wallet").classList.toggle("hidden", !isWallet);
+      document.getElementById("section-games").classList.toggle("hidden", isWallet);
+
+      const firstItem = isWallet ? walletItems[0] : gameItems[0];
+      selectedItem = firstItem;
+      document.querySelectorAll(".item-card").forEach(el => el.classList.remove("selected"));
+      const activeSectionId = isWallet ? "wallet-grid" : "games-grid";
+      const firstCard = document.querySelector(`#${activeSectionId} .item-card`);
+      if (firstCard) firstCard.classList.add("selected");
+      updateSummary();
+    }
+
+    renderGrid("wallet-grid", walletItems, "wallet");
+    renderGrid("games-grid", gameItems, "games");
+    updateSummary();
+  </script>
+</body>
+</html>
