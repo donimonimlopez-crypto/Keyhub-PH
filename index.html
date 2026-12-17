@@ -313,7 +313,6 @@
       margin-bottom: 18px;
     }
 
-    /* Payment method selector cards */
     .method-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -396,10 +395,56 @@
       margin-left: 20px;
       font-size: 0.9rem;
       color: #374151;
+      margin-bottom: 16px;
     }
 
     .steps li {
       margin-bottom: 6px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .email-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+
+    .email-btn:hover {
+      background: #5b21b6;
+    }
+
+    .copy-btn {
+      background: #ffffff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      border-color: #9ca3af;
+    }
+
+    .copy-status {
+      font-size: 0.85rem;
+      color: var(--badge-text);
+      font-weight: 600;
     }
 
     .hidden {
@@ -488,7 +533,6 @@
         </button>
       </div>
 
-      <!-- GCASH DETAILS -->
       <div class="pay-detail-box" id="detail-gcash">
         <h3>Pay with GCash (Transfer to Maya)</h3>
         <p>Recipient Name: <strong>Steam Wallet Codes</strong></p>
@@ -497,7 +541,6 @@
         <p>Send the exact amount via GCash Bank Transfer / InstaPay to Maya and save your receipt screenshot.</p>
       </div>
 
-      <!-- MAYA DETAILS -->
       <div class="pay-detail-box hidden" id="detail-maya">
         <h3>Pay with Maya</h3>
         <p>Recipient Name: <strong>Steam Wallet Codes</strong></p>
@@ -517,6 +560,12 @@
         <li>Email your payment receipt and selected item to <strong>donimonimlopez@gmail.com</strong>.</li>
         <li>Your code will be sent <strong>within a day or 2</strong> after verification.</li>
       </ol>
+
+      <div class="action-row">
+        <a class="email-btn" id="send-email-link" href="#">Send to Email</a>
+        <button class="copy-btn" type="button" onclick="copyOrderSummary()">Copy Order Details</button>
+        <span class="copy-status" id="copy-status"></span>
+      </div>
     </section>
   </main>
 
@@ -535,6 +584,7 @@
     ];
 
     let currentItem = walletList.find(i => i.topPick) || walletList[0];
+    let currentMethod = "GCash (Transfer to Maya)";
 
     function buildCard(item, isTopPick = false, isSelected = false) {
       const card = document.createElement("div");
@@ -583,6 +633,34 @@
       });
     }
 
+    function getOrderText() {
+      return [
+        `Item: ${currentItem.name}`,
+        `Price: ${currentItem.price}`,
+        `Payment Method: ${currentMethod}`,
+        `Recipient: Steam Wallet Codes (09569877349)`,
+        `Delivery: Within a day or 2`,
+        `Receipt Screenshot: [Attach payment screenshot here]`
+      ].join("\n");
+    }
+
+    function updateEmailLink() {
+      const subject = encodeURIComponent(`Order: ${currentItem.name} (${currentItem.price})`);
+      const body = encodeURIComponent(getOrderText());
+      document.getElementById("send-email-link").href =
+        `mailto:donimonimlopez@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    function copyOrderSummary() {
+      const statusEl = document.getElementById("copy-status");
+      navigator.clipboard.writeText(getOrderText()).then(() => {
+        statusEl.textContent = "Copied order details!";
+        setTimeout(() => { statusEl.textContent = ""; }, 2000);
+      }).catch(() => {
+        statusEl.textContent = "Select and copy manually.";
+      });
+    }
+
     function updateBanner() {
       document.getElementById("selection-summary").innerHTML =
         `Selected: <strong>${currentItem.name}</strong> — <strong>${currentItem.price}</strong> · Code will be sent <strong>within a day or 2</strong>.`;
@@ -590,14 +668,17 @@
       document.getElementById("maya-price").textContent = currentItem.price;
       document.getElementById("gcash-amount").textContent = currentItem.price;
       document.getElementById("maya-amount").textContent = currentItem.price;
+      updateEmailLink();
     }
 
     function setPaymentMethod(method) {
       const isGcash = method === "gcash";
+      currentMethod = isGcash ? "GCash (Transfer to Maya)" : "Maya";
       document.getElementById("method-gcash").classList.toggle("active", isGcash);
       document.getElementById("method-maya").classList.toggle("active", !isGcash);
       document.getElementById("detail-gcash").classList.toggle("hidden", !isGcash);
       document.getElementById("detail-maya").classList.toggle("hidden", isGcash);
+      updateEmailLink();
     }
 
     function setTab(tab) {
