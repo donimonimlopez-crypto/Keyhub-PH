@@ -171,7 +171,8 @@
       white-space: nowrap;
     }
 
-    .catalog-card {
+    .catalog-card,
+    .payment-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -302,13 +303,6 @@
       color: var(--price);
     }
 
-    .payment-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-    }
-
     .selected-banner {
       background: #f5f3ff;
       border: 1px solid #ddd6fe;
@@ -316,41 +310,84 @@
       padding: 12px 16px;
       border-radius: 10px;
       font-size: 0.92rem;
-      margin: 14px 0 18px;
-    }
-
-    .pay-cols {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
       margin-bottom: 18px;
     }
 
-    .pay-box {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      background: #fafafa;
+    /* Payment method selector cards */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
     }
 
-    .pay-box h3 {
-      font-size: 0.98rem;
+    .method-btn {
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .method-btn:hover {
+      border-color: #a78bfa;
+    }
+
+    .method-btn.active {
+      border-color: var(--accent);
+      background: #faf5ff;
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12);
+    }
+
+    .method-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .method-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .method-price {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--price);
+    }
+
+    .pay-detail-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      background: #fafafa;
+      margin-bottom: 18px;
+    }
+
+    .pay-detail-box h3 {
+      font-size: 1rem;
       margin-bottom: 8px;
       color: var(--nav-bg);
     }
 
-    .pay-box p {
-      font-size: 0.88rem;
+    .pay-detail-box p {
+      font-size: 0.9rem;
       color: #374151;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .qr-img {
-      max-width: 190px;
+      max-width: 210px;
       width: 100%;
       height: auto;
       border-radius: 8px;
-      margin-top: 8px;
+      margin-top: 10px;
       border: 1px solid var(--border);
       display: block;
     }
@@ -423,35 +460,60 @@
       <div class="grid" id="games-grid"></div>
     </section>
 
-    <section class="payment-card">
-      <div class="step-header" style="margin-bottom: 6px;">
+    <section class="payment-card" id="payment-section">
+      <div class="step-header">
         <div class="step-num">2</div>
-        <h2>Payment &amp; Code Delivery</h2>
+        <h2>Select payment method</h2>
       </div>
 
       <div class="selected-banner" id="selection-summary">
         Selected: <strong>Steam Wallet PHP 500</strong> — <strong>₱750</strong> · Code will be sent <strong>within a day or 2</strong>.
       </div>
 
-      <div class="pay-cols">
-        <div class="pay-box">
-          <h3>GCash (Transfer to Maya)</h3>
-          <p>Recipient Name: <strong>Steam Wallet Codes</strong></p>
-          <p>Maya Number: <strong>09569877349</strong></p>
-          <p>Send the exact amount and save your receipt.</p>
-        </div>
+      <div class="method-grid">
+        <button class="method-btn active" id="method-gcash" onclick="setPaymentMethod('gcash')">
+          <div>
+            <div class="method-name">GCash</div>
+            <div class="method-sub">Transfer to Maya (09569877349)</div>
+          </div>
+          <div class="method-price" id="gcash-price">₱750</div>
+        </button>
 
-        <div class="pay-box">
-          <h3>Maya</h3>
-          <p>Recipient Name: <strong>Steam Wallet Codes</strong></p>
-          <p>Mobile Number: <strong>09569877349</strong></p>
-          <p>Scan the QR code below:</p>
-          <img src="QR CODE MAYA.jpg" alt="Maya QR Code" class="qr-img" />
-        </div>
+        <button class="method-btn" id="method-maya" onclick="setPaymentMethod('maya')">
+          <div>
+            <div class="method-name">Maya</div>
+            <div class="method-sub">Direct or QR Code</div>
+          </div>
+          <div class="method-price" id="maya-price">₱750</div>
+        </button>
+      </div>
+
+      <!-- GCASH DETAILS -->
+      <div class="pay-detail-box" id="detail-gcash">
+        <h3>Pay with GCash (Transfer to Maya)</h3>
+        <p>Recipient Name: <strong>Steam Wallet Codes</strong></p>
+        <p>Maya Mobile Number: <strong>09569877349</strong></p>
+        <p>Amount to Send: <strong id="gcash-amount">₱750</strong></p>
+        <p>Send the exact amount via GCash Bank Transfer / InstaPay to Maya and save your receipt screenshot.</p>
+      </div>
+
+      <!-- MAYA DETAILS -->
+      <div class="pay-detail-box hidden" id="detail-maya">
+        <h3>Pay with Maya</h3>
+        <p>Recipient Name: <strong>Steam Wallet Codes</strong></p>
+        <p>Mobile Number: <strong>09569877349</strong></p>
+        <p>Amount to Send: <strong id="maya-amount">₱750</strong></p>
+        <p>Or scan the Maya QR code below:</p>
+        <img src="QR CODE MAYA.jpg" alt="Maya QR Code" class="qr-img" />
+      </div>
+
+      <div class="step-header" style="margin-bottom: 10px;">
+        <div class="step-num">3</div>
+        <h2>Send receipt to get your code</h2>
       </div>
 
       <ol class="steps">
-        <li>Send payment to <strong>Steam Wallet Codes</strong> (<strong>09569877349</strong>) via GCash or Maya.</li>
+        <li>Send payment to <strong>Steam Wallet Codes</strong> (<strong>09569877349</strong>) using your chosen method above.</li>
         <li>Email your payment receipt and selected item to <strong>donimonimlopez@gmail.com</strong>.</li>
         <li>Your code will be sent <strong>within a day or 2</strong> after verification.</li>
       </ol>
@@ -496,6 +558,7 @@
         card.classList.add("selected");
         currentItem = item;
         updateBanner();
+        document.getElementById("payment-section").scrollIntoView({ behavior: "smooth", block: "start" });
       });
 
       return card;
@@ -523,6 +586,18 @@
     function updateBanner() {
       document.getElementById("selection-summary").innerHTML =
         `Selected: <strong>${currentItem.name}</strong> — <strong>${currentItem.price}</strong> · Code will be sent <strong>within a day or 2</strong>.`;
+      document.getElementById("gcash-price").textContent = currentItem.price;
+      document.getElementById("maya-price").textContent = currentItem.price;
+      document.getElementById("gcash-amount").textContent = currentItem.price;
+      document.getElementById("maya-amount").textContent = currentItem.price;
+    }
+
+    function setPaymentMethod(method) {
+      const isGcash = method === "gcash";
+      document.getElementById("method-gcash").classList.toggle("active", isGcash);
+      document.getElementById("method-maya").classList.toggle("active", !isGcash);
+      document.getElementById("detail-gcash").classList.toggle("hidden", !isGcash);
+      document.getElementById("detail-maya").classList.toggle("hidden", isGcash);
     }
 
     function setTab(tab) {
