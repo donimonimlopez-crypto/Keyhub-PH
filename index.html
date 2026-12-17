@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steam Wallet Codes — Instant Digital Vouchers</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f4f2f8;
+      color: #1f172e;
+    }
+    .voucher-card {
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .voucher-card:hover {
+      transform: translateY(-2px);
+      border-color: #7c3aed;
+      box-shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.14);
+    }
+    .voucher-card.selected {
+      border-color: #6d28d9;
+      background: linear-gradient(180deg, #faf5ff 0%, #f3e8ff 100%);
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.18);
+    }
+    .pay-card {
+      transition: all 0.18s ease;
+    }
+    .pay-card:hover {
+      border-color: #7c3aed;
+      background-color: #faf8ff;
+    }
+    .pay-card.selected {
+      border-color: #6d28d9;
+      background-color: #f5f0ff;
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.15);
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-panel {
+      animation: fadeSlideIn 0.24s ease forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="bg-[#231438] text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center shadow-inner">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-extrabold text-lg tracking-tight block leading-none">Steam Wallet Codes</span>
+          <span class="text-[11px] text-violet-200 font-medium">PH Digital Voucher & Game Top-Up</span>
+        </div>
+      </div>
+
+      <!-- Page Switcher Tabs -->
+      <nav class="flex items-center gap-1.5 bg-white/10 p-1 rounded-xl">
+        <button type="button" onclick="switchPage('steam')" id="nav-steam"
+          class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-violet-600 text-white shadow-xs">
+          Steam Wallet
+        </button>
+        <button type="button" onclick="switchPage('games')" id="nav-games"
+          class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition text-violet-200 hover:text-white">
+          Games
+        </button>
+      </nav>
+
+      <a href="mailto:donimonimlopez@gmail.com" class="hidden sm:flex text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full font-medium transition items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>Support</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 space-y-6">
+
+    <!-- ==================== PAGE 1: STEAM WALLET ==================== -->
+    <div id="page-steam" class="space-y-6 reveal-panel">
+      <!-- Banner Header -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-purple-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-[#171a21] flex items-center justify-center shrink-0 shadow-md">
+            <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2a10 10 0 0 0-9.96 9.04l5.35 2.21a2.84 2.84 0 0 1 1.6-.49c.15 0 .3.01.44.04l2.39-3.46v-.05a3.79 3.79 0 1 1 3.79 3.79h-.09l-3.4 2.43c.02.12.03.25.03.38a2.85 2.85 0 0 1-5.64.58L2.7 14.9A10 10 0 1 0 12 2zm-3.01 13.9a2.14 2.14 0 1 0 3.96-1.58l-1.28-.53a1.61 1.61 0 1 1-1.36 2.91l-1.32-.8zm6.62-4.32a2.53 2.53 0 1 0-2.53-2.53 2.53 2.53 0 0 0 2.53 2.53z"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-xl font-extrabold text-slate-900">Steam Wallet Codes (PH)</h1>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Select your voucher denomination, pay via GCash or Maya, and receive your Steam code via email.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl self-start sm:self-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Fast Digital Delivery
+        </div>
+      </div>
+
+      <!-- STEP 1: Select Voucher -->
+      <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-purple-100">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-8 h-8 rounded-full bg-violet-600 text-white font-extrabold text-sm flex items-center justify-center shadow-sm">1</div>
+          <h2 class="text-lg font-extrabold text-slate-900">Select voucher</h2>
+        </div>
+
+        <!-- Popular Pick -->
+        <div class="mb-5">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Popular pick</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+            <button type="button" onclick="selectVoucher('Steam Wallet PHP 500', 750, 'best-500')" id="card-best-500"
+              class="voucher-card relative text-left rounded-2xl border-2 border-amber-200 bg-amber-50/40 overflow-hidden flex flex-col justify-between focus:outline-none">
+              <span class="absolute top-2 left-2 bg-amber-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wide">Top Pick</span>
+              <div class="p-3.5 pt-8 flex flex-col items-center text-center">
+                <p class="font-extrabold text-sm text-slate-900 leading-snug">Steam Wallet<br/>PHP 500</p>
+                <div class="my-3 w-16 h-10 rounded-lg bg-gradient-to-br from-[#1b2838] to-[#2a475e] flex items-center justify-center shadow-sm border border-slate-700">
+                  <span class="text-[10px] font-extrabold tracking-wider text-sky-300">STEAM</span>
+                </div>
+              </div>
+              <div class="bg-amber-100/70 px-3 py-2.5 text-center border-t border-amber-200/60">
+                <span class="block text-[10px] font-semibold text-slate-500">Price</span>
+                <span class="text-base font-extrabold text-rose-600">₱750</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- All Vouchers -->
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Browse all items</p>
+          <div id="voucher-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 2: GAMES (MINECRAFT) ==================== -->
+    <div id="page-games" class="hidden space-y-6 reveal-panel">
+      <!-- Games Banner Header -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-emerald-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-b from-emerald-500 via-emerald-600 to-amber-800 flex items-center justify-center shrink-0 shadow-md border-2 border-emerald-400">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-xl font-extrabold text-slate-900">PC Game Codes</h1>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Select a full game code below, pay via GCash or Maya, and receive your redemption key via email.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl self-start sm:self-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Official Game Key
+        </div>
+      </div>
+
+      <!-- STEP 1 (Games): Select Game -->
+      <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-purple-100">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-8 h-8 rounded-full bg-violet-600 text-white font-extrabold text-sm flex items-center justify-center shadow-sm">1</div>
+          <h2 class="text-lg font-extrabold text-slate-900">Select game</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          <button type="button" onclick="selectVoucher('Minecraft: Java & Bedrock Edition', 2060.99, 'game-minecraft')" id="card-game-minecraft"
+            class="voucher-card text-left rounded-2xl border-2 border-slate-200 bg-white overflow-hidden flex flex-col justify-between focus:outline-none">
+            <div class="p-4 flex flex-col items-center text-center">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-b from-emerald-500 via-emerald-600 to-amber-800 flex items-center justify-center shadow-md border-2 border-emerald-300 mb-3">
+                <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                </svg>
+              </div>
+              <p class="font-extrabold text-base text-slate-900">Minecraft</p>
+              <span class="text-xs text-slate-500 mt-0.5">Java &amp; Bedrock Edition (PC)</span>
+            </div>
+            <div class="bg-emerald-50/80 px-4 py-3 text-center border-t border-emerald-100">
+              <span class="block text-[10px] font-semibold text-slate-500">Price</span>
+              <span class="text-lg font-extrabold text-rose-600">₱2,060.99</span>
+            </div>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== SHARED STEP 2: SELECT PAYMENT METHOD ==================== -->
+    <section id="step-2-section" class="hidden reveal-panel bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-purple-100">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-violet-600 text-white font-extrabold text-sm flex items-center justify-center shadow-sm">2</div>
+          <h2 class="text-lg font-extrabold text-slate-900">Select payment method</h2>
+        </div>
+        <div class="text-xs font-bold bg-violet-50 text-violet-700 border border-violet-200 px-3 py-1.5 rounded-xl">
+          Selected: <span id="selected-summary-label">Steam Wallet PHP 50</span> — <span id="selected-summary-price" class="text-rose-600">₱75</span>
+        </div>
+      </div>
+
+      <!-- Payment Method Buttons -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <!-- GCash Option -->
+        <button type="button" onclick="selectPayment('gcash')" id="pay-btn-gcash"
+          class="pay-card rounded-2xl border-2 border-slate-200 p-4 flex items-center justify-between text-left focus:outline-none">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-xl bg-[#007dfe] text-white font-black text-lg flex items-center justify-center shadow-sm shrink-0">
+              G
+            </div>
+            <div>
+              <span class="font-extrabold text-base text-slate-900 block">GCash</span>
+              <span class="text-xs text-slate-500">Send via Bank Transfer (InstaPay)</span>
+            </div>
+          </div>
+          <span id="gcash-badge-price" class="font-extrabold text-base text-slate-900">₱75</span>
+        </button>
+
+        <!-- Maya Option -->
+        <button type="button" onclick="selectPayment('maya')" id="pay-btn-maya"
+          class="pay-card rounded-2xl border-2 border-slate-200 p-4 flex items-center justify-between text-left focus:outline-none">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-xl bg-[#00b450] text-white font-black text-lg flex items-center justify-center shadow-sm shrink-0">
+              m
+            </div>
+            <div>
+              <span class="font-extrabold text-base text-slate-900 block">Maya</span>
+              <span class="text-xs text-slate-500">Scan QR Code or Maya App Number</span>
+            </div>
+          </div>
+          <span id="maya-badge-price" class="font-extrabold text-base text-slate-900">₱75</span>
+        </button>
+      </div>
+
+      <!-- GCash Payment Details (Hidden until GCash is clicked) -->
+      <div id="panel-gcash" class="hidden reveal-panel mt-5 rounded-2xl bg-sky-50/70 border border-sky-200 p-5">
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <div>
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider bg-[#007dfe] text-white px-2.5 py-0.5 rounded-full mb-1.5">GCash Instructions</span>
+            <h3 class="font-extrabold text-base text-slate-900">Send money via Bank Transfer</h3>
+          </div>
+          <div class="text-right">
+            <span class="text-[11px] font-semibold text-slate-500 block">Amount to Send</span>
+            <span id="gcash-amount-due" class="text-xl font-extrabold text-[#007dfe]">₱75</span>
+          </div>
+        </div>
+
+        <ol class="text-sm text-slate-700 space-y-2 list-decimal list-inside bg-white rounded-xl p-4 border border-sky-100">
+          <li>Open your <strong>GCash App</strong> and tap <strong>Transfer</strong> (Bank Transfer).</li>
+          <li>Select <strong>Maya / Maya Bank</strong> as the receiving bank.</li>
+          <li>Enter the account/mobile number below:</li>
+        </ol>
+
+        <div class="mt-3 bg-white rounded-xl p-4 border border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold text-slate-500 block">Send to Maya Number</span>
+            <span class="text-xl font-black tracking-wide text-slate-900">09569877349</span>
+            <span class="text-xs text-slate-500 block mt-0.5">Account Name: <strong>Steam Wallet Codes</strong></span>
+          </div>
+          <button type="button" onclick="copyText('09569877349', this)"
+            class="px-4 py-2.5 rounded-xl bg-[#007dfe] hover:bg-blue-600 text-white text-xs font-bold transition shadow-sm shrink-0">
+            Copy Number
+          </button>
+        </div>
+      </div>
+
+      <!-- Maya Payment Details (Hidden until Maya is clicked) -->
+      <div id="panel-maya" class="hidden reveal-panel mt-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 p-5">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider bg-[#00b450] text-white px-2.5 py-0.5 rounded-full mb-1.5">Maya Payment</span>
+            <h3 class="font-extrabold text-base text-slate-900">Scan QR Code or Send via Maya App</h3>
+          </div>
+          <div class="text-right">
+            <span class="text-[11px] font-semibold text-slate-500 block">Amount to Send</span>
+            <span id="maya-amount-due" class="text-xl font-extrabold text-[#00b450]">₱75</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+          <!-- QR Code Card -->
+          <div class="bg-white rounded-2xl p-4 border border-emerald-200 flex flex-col items-center text-center shadow-sm">
+            <span class="text-xs font-bold text-slate-700 mb-2">Option 1: Scan Maya QR Code</span>
+            <div class="relative w-52 h-52 rounded-xl overflow-hidden border border-slate-200 bg-slate-50 flex items-center justify-center">
+              <img id="maya-qr-img" src="QR CODE MAYA.jpg" alt="Maya QR Code"
+                onerror="document.getElementById('qr-fallback').classList.remove('hidden'); this.classList.add('hidden');"
+                class="w-full h-full object-contain" />
+              <div id="qr-fallback" class="hidden p-4 text-center">
+                <p class="text-xs font-bold text-slate-700">Maya QR Image</p>
+                <p class="text-[11px] text-slate-500 mt-1">Place <strong>QR CODE MAYA.jpg</strong> in the same folder as this HTML file.</p>
+              </div>
+            </div>
+            <div class="mt-3 flex items-center gap-2">
+              <button type="button" onclick="openQrModal()" class="text-xs font-bold text-emerald-700 hover:underline">Zoom QR</button>
+              <span class="text-slate-300">•</span>
+              <span class="text-xs font-semibold text-slate-500">Steam Wallet Codes</span>
+            </div>
+          </div>
+
+          <!-- Maya App Number Card -->
+          <div class="bg-white rounded-2xl p-5 border border-emerald-200 flex flex-col justify-between h-full shadow-sm">
+            <div>
+              <span class="text-xs font-bold text-emerald-700 uppercase tracking-wider">Option 2: Send via Maya App</span>
+              <p class="text-sm text-slate-600 mt-1.5">Open your <strong>Maya App</strong>, tap <strong>Send Money</strong>, and enter this Maya number:</p>
+
+              <div class="mt-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                <span class="text-[11px] font-semibold text-slate-500 block">Maya App Number</span>
+                <span class="text-2xl font-black tracking-wide text-slate-900">09569877349</span>
+                <span class="text-xs text-slate-500 block mt-0.5">Recipient: <strong>Steam Wallet Codes</strong></span>
+              </div>
+            </div>
+
+            <button type="button" onclick="copyText('09569877349', this)"
+              class="mt-4 w-full py-2.5 px-4 rounded-xl bg-[#00b450] hover:bg-emerald-600 text-white text-xs font-bold transition shadow-sm">
+              Copy Maya Number
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SHARED STEP 3: ENTER EMAIL & CONFIRM ORDER ==================== -->
+    <section id="step-3-section" class="hidden reveal-panel bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-purple-100">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-8 h-8 rounded-full bg-violet-600 text-white font-extrabold text-sm flex items-center justify-center shadow-sm">3</div>
+        <h2 class="text-lg font-extrabold text-slate-900">Receive your code</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="buyer-email" class="block text-xs font-bold text-slate-700 mb-1.5">Your Email Address (Where we send the code)</label>
+          <input type="email" id="buyer-email" placeholder="you@example.com"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-violet-600 focus:ring-2 focus:ring-violet-100" />
+        </div>
+        <div>
+          <label for="ref-number" class="block text-xs font-bold text-slate-700 mb-1.5">GCash / Maya Reference No. (Optional)</label>
+          <input type="text" id="ref-number" placeholder="e.g. 1234 5678 9012"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-violet-600 focus:ring-2 focus:ring-violet-100" />
+        </div>
+      </div>
+
+      <div class="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="text-xs text-slate-500">
+          Attach your payment screenshot in the email to <strong class="text-slate-700">donimonimlopez@gmail.com</strong> for faster processing.
+        </div>
+        <button type="button" onclick="sendOrderEmail()"
+          class="px-6 py-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-sm transition shadow-md shrink-0 flex items-center justify-center gap-2">
+          <span>Send Order Receipt</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-10 py-5 px-4 text-center text-xs text-slate-500">
+    <p class="font-semibold text-slate-700">Steam Wallet Codes</p>
+    <p class="mt-1">Questions or payment follow-ups? Email <a href="mailto:donimonimlopez@gmail.com" class="text-violet-600 font-bold hover:underline">donimonimlopez@gmail.com</a></p>
+  </footer>
+
+  <!-- QR Zoom Modal -->
+  <div id="qr-modal" onclick="closeQrModal()" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-3xl p-5 max-w-sm w-full text-center shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <span class="font-extrabold text-sm text-slate-900">Maya QR — Steam Wallet Codes</span>
+        <button type="button" onclick="closeQrModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">✕</button>
+      </div>
+      <img src="QR CODE MAYA.jpg" alt="Maya QR Code Zoomed" class="w-full rounded-2xl border border-slate-200" />
+      <p class="text-xs text-slate-500 mt-3">Maya Number: <strong class="text-slate-800">09569877349</strong></p>
+    </div>
+  </div>
+
+  <script>
+    const vouchers = [
+      { id: 'v-50', name: 'Steam Wallet PHP 50', price: 75 },
+      { id: 'v-100', name: 'Steam Wallet PHP 100', price: 150 },
+      { id: 'v-250', name: 'Steam Wallet PHP 250', price: 375 },
+      { id: 'v-500', name: 'Steam Wallet PHP 500', price: 750 },
+      { id: 'v-1000', name: 'Steam Wallet PHP 1000', price: 1501 },
+      { id: 'v-2200', name: 'Steam Wallet PHP 2200', price: 2816 }
+    ];
+
+    let selectedVoucher = null;
+    let selectedPayment = null;
+
+    function formatPeso(num) {
+      return '₱' + num.toLocaleString('en-PH', {
+        minimumFractionDigits: num % 1 !== 0 ? 2 : 0,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function switchPage(page) {
+      const isSteam = page === 'steam';
+      document.getElementById('page-steam').classList.toggle('hidden', !isSteam);
+      document.getElementById('page-games').classList.toggle('hidden', isSteam);
+
+      const navSteam = document.getElementById('nav-steam');
+      const navGames = document.getElementById('nav-games');
+
+      if (isSteam) {
+        navSteam.className = 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-violet-600 text-white shadow-xs';
+        navGames.className = 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition text-violet-200 hover:text-white';
+      } else {
+        navGames.className = 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-violet-600 text-white shadow-xs';
+        navSteam.className = 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition text-violet-200 hover:text-white';
+      }
+
+      // Reset selection when switching pages so checkout stays clean
+      selectedVoucher = null;
+      selectedPayment = null;
+      document.querySelectorAll('.voucher-card').forEach(el => el.classList.remove('selected'));
+      document.getElementById('pay-btn-gcash').classList.remove('selected');
+      document.getElementById('pay-btn-maya').classList.remove('selected');
+      document.getElementById('panel-gcash').classList.add('hidden');
+      document.getElementById('panel-maya').classList.add('hidden');
+      document.getElementById('step-2-section').classList.add('hidden');
+      document.getElementById('step-3-section').classList.add('hidden');
+    }
+
+    function renderVouchers() {
+      const grid = document.getElementById('voucher-grid');
+      grid.innerHTML = vouchers.map(v => `
+        <button type="button" onclick="selectVoucher('${v.name}', ${v.price}, '${v.id}')" id="card-${v.id}"
+          class="voucher-card text-left rounded-2xl border-2 border-slate-200 bg-white overflow-hidden flex flex-col justify-between focus:outline-none">
+          <div class="p-3.5 pt-5 flex flex-col items-center text-center">
+            <p class="font-extrabold text-sm text-slate-900 leading-snug">${v.name.replace('Steam Wallet ', 'Steam Wallet<br/>')}</p>
+            <div class="my-3 w-16 h-10 rounded-lg bg-gradient-to-br from-[#1b2838] to-[#2a475e] flex items-center justify-center shadow-sm border border-slate-700">
+              <span class="text-[10px] font-extrabold tracking-wider text-sky-300">STEAM</span>
+            </div>
+          </div>
+          <div class="bg-purple-50/70 px-3 py-2.5 text-center border-t border-purple-100">
+            <span class="block text-[10px] font-semibold text-slate-500">Price</span>
+            <span class="text-base font-extrabold text-rose-600">${formatPeso(v.price)}</span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function selectVoucher(name, price, cardId) {
+      selectedVoucher = { name, price };
+
+      document.querySelectorAll('.voucher-card').forEach(el => el.classList.remove('selected'));
+      const activeCard = document.getElementById('card-' + cardId);
+      if (activeCard) activeCard.classList.add('selected');
+
+      const formatted = formatPeso(price);
+      document.getElementById('selected-summary-label').textContent = name;
+      document.getElementById('selected-summary-price').textContent = formatted;
+      document.getElementById('gcash-badge-price').textContent = formatted;
+      document.getElementById('maya-badge-price').textContent = formatted;
+      document.getElementById('gcash-amount-due').textContent = formatted;
+      document.getElementById('maya-amount-due').textContent = formatted;
+
+      const step2 = document.getElementById('step-2-section');
+      step2.classList.remove('hidden');
+      step2.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function selectPayment(method) {
+      selectedPayment = method;
+
+      document.getElementById('pay-btn-gcash').classList.toggle('selected', method === 'gcash');
+      document.getElementById('pay-btn-maya').classList.toggle('selected', method === 'maya');
+
+      document.getElementById('panel-gcash').classList.toggle('hidden', method !== 'gcash');
+      document.getElementById('panel-maya').classList.toggle('hidden', method !== 'maya');
+
+      const step3 = document.getElementById('step-3-section');
+      step3.classList.remove('hidden');
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = original; }, 1600);
+      });
+    }
+
+    function sendOrderEmail() {
+      if (!selectedVoucher) {
+        alert('Please select an item first.');
+        return;
+      }
+      if (!selectedPayment) {
+        alert('Please select GCash or Maya as your payment method.');
+        return;
+      }
+
+      const email = document.getElementById('buyer-email').value.trim();
+      if (!email) {
+        alert('Please enter your email address so we know where to send your code.');
+        document.getElementById('buyer-email').focus();
+        return;
+      }
+
+      const ref = document.getElementById('ref-number').value.trim() || 'Attached in screenshot';
+      const payLabel = selectedPayment === 'gcash'
+        ? 'GCash Bank Transfer to Maya (09569877349 - Steam Wallet Codes)'
+        : 'Maya QR / App Transfer (09569877349 - Steam Wallet Codes)';
+
+      const subject = encodeURIComponent(`Digital Order: ${selectedVoucher.name} (${formatPeso(selectedVoucher.price)})`);
+      const body = encodeURIComponent(
+        `Hi Steam Wallet Codes,\n\n` +
+        `I have sent payment for my order:\n\n` +
+        `• Item: ${selectedVoucher.name}\n` +
+        `• Amount Paid: ${formatPeso(selectedVoucher.price)}\n` +
+        `• Payment Method: ${payLabel}\n` +
+        `• Reference Number: ${ref}\n` +
+        `• Send Code To: ${email}\n\n` +
+        `(I have attached my payment receipt screenshot to this email.)`
+      );
+
+      window.location.href = `mailto:donimonimlopez@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    function openQrModal() {
+      document.getElementById('qr-modal').classList.remove('hidden');
+    }
+
+    function closeQrModal() {
+      document.getElementById('qr-modal').classList.add('hidden');
+    }
+
+    renderVouchers();
+  </script>
+</body>
+</html>
