@@ -145,8 +145,9 @@
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       flex-shrink: 0;
+      text-align: center;
     }
 
     .hero-info h1 {
@@ -219,7 +220,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
       gap: 14px;
     }
 
@@ -270,7 +271,7 @@
     }
 
     .voucher-name {
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       font-weight: 700;
       color: var(--text);
       margin-top: 4px;
@@ -458,13 +459,14 @@
       <div class="brand-icon">SW</div>
       <div>
         <div class="brand-title">Steam Wallet Codes</div>
-        <div class="brand-sub">PH Digital Voucher &amp; Game Top-Up</div>
+        <div class="brand-sub">PH Digital Voucher, Game &amp; Software Top-Up</div>
       </div>
     </div>
 
     <div class="nav-tabs">
       <button class="nav-tab active" id="btn-wallet" onclick="setTab('wallet')">Steam Wallet</button>
       <button class="nav-tab" id="btn-games" onclick="setTab('games')">Games</button>
+      <button class="nav-tab" id="btn-software" onclick="setTab('software')">Software</button>
     </div>
 
     <div class="support-pill">● Support</div>
@@ -473,7 +475,7 @@
   <main class="page">
     <section class="hero-card">
       <div class="hero-info">
-        <div class="steam-badge">STEAM</div>
+        <div class="steam-badge" id="hero-badge">STEAM</div>
         <div>
           <h1 id="hero-title">Steam Wallet Codes (PH)</h1>
           <p id="hero-desc">Select your voucher denomination, pay via GCash or Maya, and receive your Steam code via email.</p>
@@ -503,6 +505,14 @@
         <h2>Select game</h2>
       </div>
       <div class="grid" id="games-grid"></div>
+    </section>
+
+    <section class="catalog-card hidden" id="software-section">
+      <div class="step-header">
+        <div class="step-num">1</div>
+        <h2>Select software license</h2>
+      </div>
+      <div class="grid" id="software-grid"></div>
     </section>
 
     <section class="payment-card" id="payment-section">
@@ -583,6 +593,19 @@
       { name: "Minecraft", price: "₱2,060.99", tag: "PC" }
     ];
 
+    const softwareList = [
+      { name: "Microsoft Windows 11 Pro", price: "₱6,991.40", tag: "WIN KEY" },
+      { name: "Microsoft Office 2024 Pro Plus LTSC", price: "₱20,974.20", tag: "WIN KEY" },
+      { name: "Windows 11 Pro OEM", price: "₱11,857.72", tag: "WIN OEM" },
+      { name: "Microsoft Windows 10 Pro", price: "₱4,194.97", tag: "WIN KEY" },
+      { name: "Windows 11 Home OEM", price: "₱10,486.78", tag: "WIN OEM" },
+      { name: "Microsoft Office 2021 Pro Plus LTSC", price: "₱17,478.18", tag: "WIN KEY" },
+      { name: "Windows 11 Enterprise IoT LTSC 2024", price: "₱27,965.60", tag: "WIN KEY" },
+      { name: "Microsoft Office 2024 Standard LTSC", price: "₱20,974.20", tag: "WIN KEY" },
+      { name: "Microsoft Office 2021 Pro Plus Retail", price: "₱37,753.43", tag: "WIN KEY" },
+      { name: "Microsoft Office 2019 Pro Plus", price: "₱30,063.08", tag: "WIN KEY" }
+    ];
+
     let currentItem = walletList.find(i => i.topPick) || walletList[0];
     let currentMethod = "GCash (Transfer to Maya)";
 
@@ -630,6 +653,12 @@
       gamesGrid.innerHTML = "";
       gamesList.forEach((item, idx) => {
         gamesGrid.appendChild(buildCard(item, false, idx === 0 && currentItem.name === item.name));
+      });
+
+      const softwareGrid = document.getElementById("software-grid");
+      softwareGrid.innerHTML = "";
+      softwareList.forEach((item, idx) => {
+        softwareGrid.appendChild(buildCard(item, false, idx === 0 && currentItem.name === item.name));
       });
     }
 
@@ -683,21 +712,35 @@
 
     function setTab(tab) {
       const isWallet = tab === "wallet";
+      const isGames = tab === "games";
+      const isSoftware = tab === "software";
+
       document.getElementById("btn-wallet").classList.toggle("active", isWallet);
-      document.getElementById("btn-games").classList.toggle("active", !isWallet);
+      document.getElementById("btn-games").classList.toggle("active", isGames);
+      document.getElementById("btn-software").classList.toggle("active", isSoftware);
+
       document.getElementById("wallet-section").classList.toggle("hidden", !isWallet);
-      document.getElementById("games-section").classList.toggle("hidden", isWallet);
+      document.getElementById("games-section").classList.toggle("hidden", !isGames);
+      document.getElementById("software-section").classList.toggle("hidden", !isSoftware);
 
       if (isWallet) {
+        document.getElementById("hero-badge").textContent = "STEAM";
         document.getElementById("hero-title").textContent = "Steam Wallet Codes (PH)";
         document.getElementById("hero-desc").textContent =
           "Select your voucher denomination, pay via GCash or Maya, and receive your Steam code via email.";
         currentItem = walletList.find(i => i.topPick) || walletList[0];
-      } else {
+      } else if (isGames) {
+        document.getElementById("hero-badge").textContent = "PC";
         document.getElementById("hero-title").textContent = "PC Games (PH)";
         document.getElementById("hero-desc").textContent =
           "Select your game, pay via GCash or Maya, and receive your key via email.";
         currentItem = gamesList[0];
+      } else {
+        document.getElementById("hero-badge").textContent = "KEYS";
+        document.getElementById("hero-title").textContent = "Software Licenses (PH)";
+        document.getElementById("hero-desc").textContent =
+          "Select your Windows or Office license, pay via GCash or Maya, and receive your product key via email.";
+        currentItem = softwareList[0];
       }
 
       renderCatalogs();
